@@ -240,7 +240,7 @@ export default function Portfolio() {
             ))}
           </div>
         </section>
-
+        {/* ========== Contact ========== */}
         <section className="section-container" id="contact">
           <h2 className="section-title">Contact</h2>
           <form
