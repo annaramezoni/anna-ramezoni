@@ -1,13 +1,67 @@
 import "./Portfolio.css";
 import annaPhoto from "./assets/Anna-portfolio.jpg";
 import annaAvatar from "./assets/my-avatar-without-background.png";
+import { useState } from "react";
+import insuranceImg from "./assets/AI-insurance-assistant.png";
+import stationImg from "./assets/Station-locator.png";
+
+const projects = [
+  {
+    title: "AI Car Insurance Recommendation App",
+    tech: "React, Node.js, Express and Gemini",
+    image: insuranceImg,
+    link: "https://github.com/annaramezoni/Mission-4-Insurance-Recommendation-Application-using-Generative-AI",
+  },
+  {
+    title: "Station Locator",
+    tech: "React, Node.js, MongoDB, CSS Modules and React Leaflet",
+    image: stationImg,
+    link: "https://github.com/annaramezoni/Mission-5-phase-2",
+  },
+];
+
+const skillGroups = [
+  {
+    name: "Front end",
+    skills: [
+      ["HTML", "fa-brands fa-html5"],
+      ["CSS", "fa-brands fa-css3-alt"],
+      ["JavaScript", "fa-brands fa-js"],
+      ["React", "fa-brands fa-react"],
+    ],
+  },
+  {
+    name: "Back end and data",
+    skills: [
+      ["Node.js", "fa-brands fa-node-js"],
+      ["Express", "fa-solid fa-server"],
+      ["MongoDB", "fa-solid fa-leaf"],
+      ["MySQL", "fa-solid fa-database"],
+    ],
+  },
+  {
+    name: "Tools and ways of working",
+    skills: [
+      ["Git", "fa-brands fa-git-alt"],
+      ["GitHub", "fa-brands fa-github"],
+      ["Jira", "fa-brands fa-jira"],
+      ["VS Code", "fa-solid fa-code"],
+      ["Agile / Scrum", "fa-solid fa-arrows-rotate"],
+    ],
+  },
+];
 
 export default function Portfolio() {
+  const [index, setIndex] = useState(0);
+  const project = projects[index];
+
+  const move = (step) =>
+    setIndex((i) => (i + step + projects.length) % projects.length);
+
   return (
     <div className="page">
-      <nav className="topbar">
+      <nav className="navbar">
         <div className="brand">
-          <img className="avatar" src={annaAvatar} alt="" />
           <a className="logo" href="#">
             Anna
             <br />
@@ -19,6 +73,9 @@ export default function Portfolio() {
             <a href="#about">About</a>
           </li>
           <li className="navbar_items">
+            <a href="#projects">Projects</a>
+          </li>
+          <li className="navbar_items">
             <a href="#skills">Skills</a>
           </li>
           <li className="navbar_items">
@@ -28,8 +85,7 @@ export default function Portfolio() {
             <a
               aria-label="Download Anna's CV"
               href="./assets/Anna_Ramezoni_CV.pdf"
-              download="Anna_Ramezoni_CV.pdf"
-            >
+              download="Anna_Ramezoni_CV.pdf">
               Resume
             </a>
           </li>
@@ -38,45 +94,92 @@ export default function Portfolio() {
           </li>
         </ul>
       </nav>
-
-      <main className="hero">
-        <section className="profile">
-          <img src={annaPhoto} alt="Portrait of Anna Ramezoni" />
+      <main>
+        <section className="banner">
+          {/* <img className="avatar" src={annaAvatar} alt="Anna's avatar" /> */}
+          {/* <h1>Anna Ramezoni</h1>
+          <p>
+            <strong>Junior Full Stack Developer</strong> 👩‍💻
+          </p> */}
         </section>
 
-        <section className="story">
-          <p>
-            Hi! I'm a <strong>Junior Full Stack Developer</strong> 👩‍💻
-          </p>
-          <p>
-            I've worked as <span className="green">a teacher in Brazil</span>{" "}
-            and in{" "}
-            <span className="green">
-              kiwifruit supervisory and research roles in New Zealand
-            </span>
-            .
-          </p>
+        <div className="hero" id="about">
+          <section className="profile">
+            <img src={annaPhoto} alt="Portrait of Anna Ramezoni" />
+          </section>
 
-          <p>
-            Today, I'm building <strong>my career as a developer 🚀</strong>,
-          </p>
-        </section>
-        <section className="projects">
-          <a
-            className="card"
-            href="https://github.com/annaramezoni/Mission-4-Insurance-Recommendation-Application-using-Generative-AI"
-          >
-            <span className="badge">View on GitHub</span>
-            <span className="card-art" aria-hidden="true">
-              &lt;AI /&gt;
-            </span>
-            <span className="card-title">
-              AI Car Insurance Recommendation App
-              <br />
-              <small>React, Node.js, Express and Gemini</small>
-            </span>
-          </a>
+          <section className="story">
+            <h1>Anna Ramezoni</h1>
+            <p>
+              <strong>Junior Full Stack Developer</strong> 👩‍💻
+            </p>
+            <p>
+              I've worked as <span className="green">a teacher in Brazil</span>{" "}
+              and in{" "}
+              <span className="green">
+                kiwifruit supervisory and research roles in New Zealand
+              </span>
+              .
+            </p>
 
+            <p>
+              Today, I'm building <strong>my career as a developer 🚀</strong>,
+            </p>
+          </section>
+        </div>
+        <section className="section-container" id="projects">
+          <h2 className="section-title">Projects</h2>
+          <div className="section-content">
+            <div className="carousel">
+              <div className="slide">
+                <a className="card" href={project.link}>
+                  <img src={project.image} alt="" />
+                  <span className="badge">View on GitHub</span>
+                  <span className="card-title">
+                    {project.title}
+                    <br />
+                    <small>{project.tech}</small>
+                  </span>
+                </a>
+
+                <button
+                  className="arrow prev"
+                  onClick={() => move(-1)}
+                  aria-label="Previous project">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 5l-7 7 7 7" />
+                  </svg>
+                </button>
+                <button
+                  className="arrow next"
+                  onClick={() => move(1)}
+                  aria-label="Next project">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              <div className="controls">
+                {projects.map((p, i) => (
+                  <button
+                    key={p.title}
+                    className={i === index ? "dot active" : "dot"}
+                    onClick={() => setIndex(i)}
+                    aria-label={`Show ${p.title}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <p className="muted">
+            See all my code on{" "}
+            <a className="link" href="https://github.com/annaramezoni">
+              GitHub
+            </a>{" "}
+            ⟶
+          </p>
           <p className="muted">
             You can also find me on{" "}
             <a className="link" href="https://linkedin.com/in/YOUR-PROFILE">
@@ -84,13 +187,34 @@ export default function Portfolio() {
             </a>
             .
           </p>
-          <p>
-            See all my code on{" "}
-            <a className="link" href="https://github.com/annaramezoni">
-              GitHub
-            </a>{" "}
-            ⟶
-          </p>
+        </section>
+        <section className="section-container" id="skills">
+          <h2 className="section-title">Skills</h2>
+          <div className="section-content">
+            {skillGroups.map((group) => (
+              <div className="skill-group" key={group.name}>
+                <h3>{group.name}</h3>
+                <ul className="skills-list">
+                  {group.skills.map(([label, icon]) => (
+                    <li className="skills-item" key={label}>
+                      <i className={`${icon} fa-3x`} aria-hidden="true"></i>
+                      <p>{label}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="section-container" id="education">
+          <h2 className="section-title">Education</h2>
+          <div className="section-content"></div>
+        </section>
+
+        <section className="section-container" id="contact">
+          <h2 className="section-title">Contact</h2>
+          <div className="section-content"></div>
         </section>
       </main>
     </div>
