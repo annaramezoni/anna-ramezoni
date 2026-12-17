@@ -1,9 +1,11 @@
 import "./Portfolio.css";
 import annaPhoto from "./assets/Anna-portfolio.jpg";
 import annaAvatar from "./assets/my-avatar-without-background.png";
-import { useState } from "react";
 import insuranceImg from "./assets/AI-insurance-assistant.png";
 import stationImg from "./assets/Station-locator.png";
+import missionReadyLogo from "./assets/Mission-Ready.png";
+import ufrnLogo from "./assets/UFRN-logo.png";
+import { useState } from "react";
 
 const projects = [
   {
@@ -48,6 +50,20 @@ const skillGroups = [
       ["VS Code", "fa-solid fa-code"],
       ["Agile / Scrum", "fa-solid fa-arrows-rotate"],
     ],
+  },
+];
+const education = [
+  {
+    school: "Mission Ready",
+    course: "Full Stack Developer Diploma",
+    dates: "Jul 2026 – present",
+    logo: missionReadyLogo,
+  },
+  {
+    school: "Universidade Federal do Rio Grande do Norte",
+    course: "Bachelor's degree in French Letters",
+    dates: "2014 – 2017",
+    logo: ufrnLogo,
   },
 ];
 
@@ -209,12 +225,55 @@ export default function Portfolio() {
 
         <section className="section-container" id="education">
           <h2 className="section-title">Education</h2>
-          <div className="section-content"></div>
+          <div className="section-content education-list">
+            {education.map((item) => (
+              <article className="education-card" key={item.school}>
+                <img src={item.logo} alt="" />
+                <h3>{item.school}</h3>
+                <p>{item.course}</p>
+                <p className="muted">{item.dates}</p>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="section-container" id="contact">
           <h2 className="section-title">Contact</h2>
-          <div className="section-content"></div>
+          <form
+            className="section-content contact-form"
+            action="https://formspree.io/f/xaejenwd"
+            method="POST">
+            <label htmlFor="name">Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              autoComplete="name"
+              placeholder="Enter your name"
+              required
+            />
+
+            <label htmlFor="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autoComplete="email"
+              placeholder="Enter your email"
+              required
+            />
+
+            <label htmlFor="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              placeholder="Type your message here"
+              required
+            />
+
+            <button type="submit">Send message</button>
+          </form>
         </section>
       </main>
     </div>
