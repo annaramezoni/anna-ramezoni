@@ -111,6 +111,7 @@ export default function Portfolio() {
         </ul>
       </nav>
       <main>
+        {/* ========== Banner ========== */}
         <section className="banner">
           {/* <img className="avatar" src={annaAvatar} alt="Anna's avatar" /> */}
           {/* <h1>Anna Ramezoni</h1>
@@ -120,6 +121,7 @@ export default function Portfolio() {
         </section>
 
         <div className="hero" id="about">
+          {/* ========== Profile ========== */}
           <section className="profile">
             <img src={annaPhoto} alt="Portrait of Anna Ramezoni" />
           </section>
@@ -143,6 +145,7 @@ export default function Portfolio() {
             </p>
           </section>
         </div>
+        {/* ========== Projects ========== */}
         <section className="section-container" id="projects">
           <h2 className="section-title">Projects</h2>
           <div className="section-content">
@@ -204,6 +207,7 @@ export default function Portfolio() {
             .
           </p>
         </section>
+        {/* ========== Skills ========== */}
         <section className="section-container" id="skills">
           <h2 className="section-title">Skills</h2>
           <div className="section-content">
@@ -222,7 +226,7 @@ export default function Portfolio() {
             ))}
           </div>
         </section>
-
+        {/* ========== Education ========== */}
         <section className="section-container" id="education">
           <h2 className="section-title">Education</h2>
           <div className="section-content education-list">
