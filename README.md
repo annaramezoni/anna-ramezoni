@@ -1,16 +1,53 @@
-# React + Vite
+# Anna Ramezoni | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My personal portfolio, built with React. I'm a Junior Full Stack Developer studying the Full Stack Developer Diploma at Mission Ready.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- About section with a banner and photo
+- Project carousel with arrow and dot navigation
+- Skills grouped by front end, back end and tools
+- Education cards
+- Contact form powered by Formspree
+- Layout that adapts to tablets and phones
 
-## React Compiler
+## Built with
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React (JSX)
+- CSS
+- Font Awesome
+- Formspree
 
-## Expanding the Oxlint configuration
+## Getting started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+You'll need [Node.js](https://nodejs.org) installed.
+
+```bash
+git clone https://github.com/annaramezoni/YOUR-REPO.git
+cd YOUR-REPO
+npm install
+npm run dev
+```
+
+Then open the local address shown in the terminal.
+
+## Project structure
+
+```
+src/
+├── assets/          # Images and logos
+├── App.jsx
+├── App.css
+├── Portfolio.jsx    # Page content and project, skill and education data
+└── Portfolio.css    # Styles
+```
+
+## Featured projects
+
+- [AI Car Insurance Recommendation App](https://github.com/annaramezoni/Mission-4-Insurance-Recommendation-Application-using-Generative-AI): React, Node.js, Express and Gemini
+- [Station Locator](https://github.com/annaramezoni/Mission-5-phase-2): React, Node.js, MongoDB, CSS Modules and React Leaflet
+
+## Contact
+
+- GitHub: [annaramezoni](https://github.com/annaramezoni)
+- LinkedIn: [my profile](https://linkedin.com/in/anna-ramezoni)
