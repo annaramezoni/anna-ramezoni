@@ -75,7 +75,7 @@ export default function Portfolio() {
     setIndex((i) => (i + step + projects.length) % projects.length);
 
   return (
-    <div className="page">
+    <div>
       <nav className="navbar">
         <div className="brand">
           <a className="logo" href="#">
@@ -198,7 +198,7 @@ export default function Portfolio() {
           </p>
           <p className="muted">
             You can also find me on{" "}
-            <a className="link" href="https://linkedin.com/in/YOUR-PROFILE">
+            <a className="link" href="https://linkedin.com/in/anna-ramezoni/">
               LinkedIn
             </a>
             .
