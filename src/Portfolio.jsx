@@ -1,4 +1,5 @@
 import "./Portfolio.css";
+import "@fortawesome/fontawesome-free/css/all.min.css";
 import annaPhoto from "./assets/Anna-portfolio.jpg";
 import annaAvatar from "./assets/my-avatar-without-background.png";
 import insuranceImg from "./assets/AI-insurance-assistant.png";
@@ -143,6 +144,24 @@ export default function Portfolio() {
             <p>
               Today, I'm building <strong>my career as a developer 🚀</strong>,
             </p>
+            <div className="social-media">
+              <a
+                className="social-button"
+                href="https://linkedin.com/in/anna-ramezoni"
+                target="_blank"
+                rel="noreferrer">
+                <i className="fa-brands fa-linkedin" aria-hidden="true"></i>
+                LinkedIn
+              </a>
+              <a
+                className="social-button"
+                href="https://github.com/annaramezoni"
+                target="_blank"
+                rel="noreferrer">
+                <i className="fa-brands fa-github" aria-hidden="true"></i>
+                GitHub
+              </a>
+            </div>
           </section>
         </div>
         {/* ========== Projects ========== */}

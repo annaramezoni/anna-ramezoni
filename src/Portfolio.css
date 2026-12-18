@@ -98,6 +98,34 @@
   color: var(--green);
 }
 
+.social-media {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.social-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.social-button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
 /* ========================================
    SHARED SECTION STYLES
 ======================================== */
