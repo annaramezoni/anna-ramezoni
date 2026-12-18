@@ -41,6 +41,35 @@
   text-decoration: none;
 }
 
+.navbar_items a {
+  position: relative;
+  padding-bottom: 6px;
+  transition: color 0.2s;
+}
+
+.navbar_items a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+.navbar_items a:hover,
+.navbar_items a:focus-visible {
+  color: var(--accent);
+}
+
+.navbar_items a:hover::after,
+.navbar_items a:focus-visible::after {
+  transform: scaleX(1);
+}
+
 /* ========================================
    BANNER
 ======================================== */
